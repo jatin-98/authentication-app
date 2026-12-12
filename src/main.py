@@ -1,6 +1,6 @@
 """FastAPI application factory, exception handlers, and ASGI entrypoint."""
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -66,7 +66,7 @@ def create_app(
     )
 
     @asynccontextmanager
-    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+    async def lifespan(application: FastAPI) -> AsyncGenerator[None]:
         application.state.settings = resolved_settings
         application.state.key_material = key_material
         application.state.user_repo = resolved_user_repo
