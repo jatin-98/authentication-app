@@ -1,0 +1,36 @@
+services:
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: auth-service
+    ports:
+      - "${AUTH_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AUTH_ENVIRONMENT: ${AUTH_ENVIRONMENT:-development}
+      AUTH_JWT_ALGORITHM: ${AUTH_JWT_ALGORITHM:-RS256}
+      AUTH_JWT_ISSUER: ${AUTH_JWT_ISSUER:-auth-service}
+      AUTH_JWT_AUDIENCE: ${AUTH_JWT_AUDIENCE:-microservices}
+      AUTH_JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${AUTH_JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      AUTH_JWT_REFRESH_TOKEN_EXPIRE_DAYS: ${AUTH_JWT_REFRESH_TOKEN_EXPIRE_DAYS:-7}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
