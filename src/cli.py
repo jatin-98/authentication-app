@@ -5,8 +5,8 @@ import secrets
 import sys
 from collections.abc import Sequence
 
-from auth_service.config import JwtAlgorithm
-from auth_service.security.keys import (
+from src.config import JwtAlgorithm
+from src.security.keys import (
     generate_ec_keypair,
     generate_ed25519_keypair,
     generate_rsa_keypair,

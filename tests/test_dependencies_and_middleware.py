@@ -4,8 +4,8 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from auth_service.config import Settings
-from auth_service.dependencies import (
+from src.config import Settings
+from src.dependencies import (
     extract_bearer_token,
     get_app_settings,
     get_auth_service,
@@ -14,10 +14,10 @@ from auth_service.dependencies import (
     get_key_material,
     require_roles,
 )
-from auth_service.exceptions import InsufficientPermissionsError, InvalidTokenError
-from auth_service.main import create_app
-from auth_service.schemas import TokenClaims, UserRegisterRequest
-from auth_service.services.auth_service import AuthService
+from src.exceptions import InsufficientPermissionsError, InvalidTokenError
+from src.main import create_app
+from src.schemas import TokenClaims, UserRegisterRequest
+from src.services.auth_service import AuthService
 
 
 def test_extract_bearer_token_variants() -> None:

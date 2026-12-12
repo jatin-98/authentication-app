@@ -5,11 +5,11 @@ from typing import Annotated
 
 from fastapi import Depends, Header, Request
 
-from auth_service.config import Settings
-from auth_service.exceptions import InsufficientPermissionsError, InvalidTokenError
-from auth_service.schemas import TokenClaims, UserResponse
-from auth_service.security.keys import KeyMaterial
-from auth_service.services.auth_service import AuthService
+from src.config import Settings
+from src.exceptions import InsufficientPermissionsError, InvalidTokenError
+from src.schemas import TokenClaims, UserResponse
+from src.security.keys import KeyMaterial
+from src.services.auth_service import AuthService
 
 
 def get_app_settings(request: Request) -> Settings:

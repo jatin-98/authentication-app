@@ -3,8 +3,8 @@
 from typing import Literal
 from uuid import UUID, uuid4
 
-from auth_service.config import Settings
-from auth_service.exceptions import (
+from src.config import Settings
+from src.exceptions import (
     InactiveUserError,
     InvalidCredentialsError,
     InvalidTokenError,
@@ -12,16 +12,16 @@ from auth_service.exceptions import (
     TokenRevokedError,
     UserNotFoundError,
 )
-from auth_service.repositories import TokenRevocationStore, UserRecord, UserRepository
-from auth_service.schemas import (
+from src.repositories import TokenRevocationStore, UserRecord, UserRepository
+from src.schemas import (
     TokenClaims,
     TokenIntrospectResponse,
     TokenPairResponse,
     UserRegisterRequest,
     UserResponse,
 )
-from auth_service.security.jwt import JWTManager
-from auth_service.security.passwords import PasswordManager, validate_password_strength
+from src.security.jwt import JWTManager
+from src.security.passwords import PasswordManager, validate_password_strength
 
 
 class AuthService:

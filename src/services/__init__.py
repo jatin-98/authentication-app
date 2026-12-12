@@ -1,5 +1,5 @@
 """Application service layer."""
 
-from auth_service.services.auth_service import AuthService
+from src.services.auth_service import AuthService
 
 __all__ = ["AuthService"]

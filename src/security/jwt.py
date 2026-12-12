@@ -8,10 +8,10 @@ import jwt
 from jwt import PyJWTError
 from pydantic import ValidationError
 
-from auth_service.config import Settings
-from auth_service.exceptions import InvalidTokenError, TokenExpiredError
-from auth_service.schemas import TokenClaims
-from auth_service.security.keys import KeyMaterial
+from src.config import Settings
+from src.exceptions import InvalidTokenError, TokenExpiredError
+from src.schemas import TokenClaims
+from src.security.keys import KeyMaterial
 
 TokenType = Literal["access", "refresh"]
 

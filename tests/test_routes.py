@@ -2,8 +2,8 @@
 
 from fastapi.testclient import TestClient
 
-from auth_service.schemas import UserRegisterRequest
-from auth_service.services.auth_service import AuthService
+from src.schemas import UserRegisterRequest
+from src.services.auth_service import AuthService
 
 
 def test_health_ready_and_jwks_endpoints(client: TestClient) -> None:

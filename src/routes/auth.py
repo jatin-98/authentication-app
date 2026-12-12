@@ -5,14 +5,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Response, status
 from fastapi.security import OAuth2PasswordRequestForm
 
-from auth_service.dependencies import (
+from src.dependencies import (
     extract_bearer_token,
     get_auth_service,
     get_current_claims,
     get_current_user,
     require_roles,
 )
-from auth_service.schemas import (
+from src.schemas import (
     LogoutRequest,
     RefreshTokenRequest,
     TokenClaims,
@@ -24,7 +24,7 @@ from auth_service.schemas import (
     UserResponse,
     VerifyResponse,
 )
-from auth_service.services.auth_service import AuthService
+from src.services.auth_service import AuthService
 
 router = APIRouter(prefix="/api/v1/auth", tags=["authentication"])
 

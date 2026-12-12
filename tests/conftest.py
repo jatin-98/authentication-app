@@ -6,13 +6,13 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from auth_service.config import Settings
-from auth_service.main import create_app
-from auth_service.repositories import InMemoryTokenRevocationStore, InMemoryUserRepository
-from auth_service.security.jwt import JWTManager
-from auth_service.security.keys import KeyMaterial, load_key_material
-from auth_service.security.passwords import PasswordManager
-from auth_service.services.auth_service import AuthService
+from src.config import Settings
+from src.main import create_app
+from src.repositories import InMemoryTokenRevocationStore, InMemoryUserRepository
+from src.security.jwt import JWTManager
+from src.security.keys import KeyMaterial, load_key_material
+from src.security.passwords import PasswordManager
+from src.services.auth_service import AuthService
 
 
 @pytest.fixture

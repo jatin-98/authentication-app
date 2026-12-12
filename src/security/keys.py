@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec, ed25519, rsa
 from jwt.algorithms import ECAlgorithm, OKPAlgorithm, RSAAlgorithm
 
-from auth_service.config import JwtAlgorithm, Settings
+from src.config import JwtAlgorithm, Settings
 
 SigningKey = str | bytes
 VerifyingKey = str | bytes

@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from typing import Protocol
 from uuid import UUID
 
-from auth_service.exceptions import UserAlreadyExistsError
+from src.exceptions import UserAlreadyExistsError
 
 
 @dataclass

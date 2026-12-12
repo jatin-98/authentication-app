@@ -1,7 +1,7 @@
 .PHONY: help sync run dev test test-cov lint lint-fix format format-check typecheck check generate-keys docker-build docker-up docker-down docker-logs clean
 
 UV := uv
-APP_MODULE := auth_service.main:app
+APP_MODULE := src.main:app
 PORT ?= 8000
 
 help: ## Show available targets
@@ -20,7 +20,7 @@ test: ## Run pytest suite
 	$(UV) run pytest
 
 test-cov: ## Run pytest suite with branch coverage report
-	$(UV) run pytest --cov=src/auth_service --cov-report=term-missing
+	$(UV) run pytest --cov=src --cov-report=term-missing
 
 lint: ## Run Ruff linter
 	$(UV) run ruff check src tests
@@ -40,7 +40,7 @@ typecheck: ## Run strict mypy typechecking
 check: lint format-check typecheck test-cov ## Run all quality gates (lint, format, typecheck, tests)
 
 generate-keys: ## Generate RS256 keypair formatted for .env
-	$(UV) run python -m auth_service.cli --algorithm RS256
+	$(UV) run python -m src.cli --algorithm RS256
 
 docker-build: ## Build Docker image
 	docker build -t auth-service:latest .

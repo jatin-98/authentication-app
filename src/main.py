@@ -7,22 +7,22 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from auth_service import __version__
-from auth_service.config import Settings, get_settings
-from auth_service.exceptions import AuthServiceError
-from auth_service.middleware import SecurityHeadersMiddleware
-from auth_service.repositories import (
+from src import __version__
+from src.config import Settings, get_settings
+from src.exceptions import AuthServiceError
+from src.middleware import SecurityHeadersMiddleware
+from src.repositories import (
     InMemoryTokenRevocationStore,
     InMemoryUserRepository,
     TokenRevocationStore,
     UserRepository,
 )
-from auth_service.routes import auth_router, health_router
-from auth_service.schemas import ErrorResponse
-from auth_service.security.jwt import JWTManager
-from auth_service.security.keys import load_key_material
-from auth_service.security.passwords import PasswordManager
-from auth_service.services.auth_service import AuthService
+from src.routes import auth_router, health_router
+from src.schemas import ErrorResponse
+from src.security.jwt import JWTManager
+from src.security.keys import load_key_material
+from src.security.passwords import PasswordManager
+from src.services.auth_service import AuthService
 
 
 def _register_exception_handlers(app: FastAPI) -> None:

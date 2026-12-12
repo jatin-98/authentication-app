@@ -3,7 +3,7 @@
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
 
-from auth_service.exceptions import WeakPasswordError
+from src.exceptions import WeakPasswordError
 
 
 def validate_password_strength(

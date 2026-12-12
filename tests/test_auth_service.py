@@ -5,7 +5,7 @@ from uuid import uuid4
 
 import pytest
 
-from auth_service.exceptions import (
+from src.exceptions import (
     InactiveUserError,
     InvalidCredentialsError,
     InvalidTokenError,
@@ -14,10 +14,10 @@ from auth_service.exceptions import (
     UserNotFoundError,
     WeakPasswordError,
 )
-from auth_service.repositories import InMemoryTokenRevocationStore, InMemoryUserRepository
-from auth_service.schemas import TokenClaims, UserRegisterRequest
-from auth_service.security.jwt import JWTManager
-from auth_service.services.auth_service import AuthService
+from src.repositories import InMemoryTokenRevocationStore, InMemoryUserRepository
+from src.schemas import TokenClaims, UserRegisterRequest
+from src.security.jwt import JWTManager
+from src.services.auth_service import AuthService
 
 
 async def test_auth_service_register_and_authenticate_flows(

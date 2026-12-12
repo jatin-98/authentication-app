@@ -115,7 +115,7 @@ make generate-keys >> .env
 You can also generate keys for other algorithms directly via the CLI module:
 
 ```bash
-uv run python -m auth_service.cli --algorithm RS256   # or ES256, EdDSA, HS256
+uv run python -m src.cli --algorithm RS256   # or ES256, EdDSA, HS256
 ```
 
 ### 4. Run the application locally
@@ -318,25 +318,24 @@ Available `Makefile` targets:
 
 ```text
 src/
-└── auth_service/
-    ├── __init__.py
-    ├── cli.py              # Key generation CLI helper
-    ├── config.py           # Pydantic settings & production key validation
-    ├── dependencies.py     # FastAPI auth & RBAC dependencies
-    ├── exceptions.py       # Domain exceptions mapped to HTTP errors
-    ├── main.py             # FastAPI app factory, lifespan & error handlers
-    ├── middleware.py       # Security headers & X-Request-ID middleware
-    ├── repositories.py     # Storage protocols & async-safe in-memory stores
-    ├── schemas.py          # Strict Pydantic v2 request/response schemas
-    ├── routes/
-    │   ├── auth.py         # Auth, token lifecycle, verify & introspect routes
-    │   └── health.py       # /health, /ready, /.well-known/jwks.json
-    ├── security/
-    │   ├── jwt.py          # JWT minting & strict verification
-    │   ├── keys.py         # Keypair generation, PEM loading & JWKS builder
-    │   └── passwords.py    # Argon2id hashing & password strength policy
-    └── services/
-        └── auth_service.py # Core authentication & token rotation logic
+├── __init__.py
+├── cli.py              # Key generation CLI helper
+├── config.py           # Pydantic settings & production key validation
+├── dependencies.py     # FastAPI auth & RBAC dependencies
+├── exceptions.py       # Domain exceptions mapped to HTTP errors
+├── main.py             # FastAPI app factory, lifespan & error handlers
+├── middleware.py       # Security headers & X-Request-ID middleware
+├── repositories.py     # Storage protocols & async-safe in-memory stores
+├── schemas.py          # Strict Pydantic v2 request/response schemas
+├── routes/
+│   ├── auth.py         # Auth, token lifecycle, verify & introspect routes
+│   └── health.py       # /health, /ready, /.well-known/jwks.json
+├── security/
+│   ├── jwt.py          # JWT minting & strict verification
+│   ├── keys.py         # Keypair generation, PEM loading & JWKS builder
+│   └── passwords.py    # Argon2id hashing & password strength policy
+└── services/
+    └── auth_service.py # Core authentication & token rotation logic
 tests/                      # Unit & integration tests for every module
 Dockerfile                  # Multi-stage non-root container image
 docker-compose.yml          # Hardened Docker Compose service definition
@@ -349,6 +348,6 @@ pyproject.toml              # Dependencies, Ruff, Black, Mypy, Pytest config
 
 ## Production Notes
 
-- **Persistent Storage**: The default `InMemoryUserRepository` and `InMemoryTokenRevocationStore` implement the `UserRepository` and `TokenRevocationStore` `Protocol` interfaces in [src/auth_service/repositories.py](src/auth_service/repositories.py). For multi-replica deployments or persistence across restarts, provide database-backed (e.g., PostgreSQL) and Redis-backed implementations via `create_app(user_repo=..., revocation_store=...)`.
+- **Persistent Storage**: The default `InMemoryUserRepository` and `InMemoryTokenRevocationStore` implement the `UserRepository` and `TokenRevocationStore` `Protocol` interfaces in [src/repositories.py](src/repositories.py). For multi-replica deployments or persistence across restarts, provide database-backed (e.g., PostgreSQL) and Redis-backed implementations via `create_app(user_repo=..., revocation_store=...)`.
 - **Production Keys**: Always set `AUTH_ENVIRONMENT=production` along with `AUTH_JWT_PRIVATE_KEY` (for `RS256`/`ES256`/`EdDSA`) or `AUTH_JWT_SECRET_KEY` (for `HS256`); startup validation rejects missing production keys.
 - **TLS Termination**: Terminate HTTPS at your load balancer, ingress controller, or sidecar proxy in front of Uvicorn.

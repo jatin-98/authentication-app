@@ -3,10 +3,10 @@
 import pytest
 from pydantic import SecretStr, ValidationError
 
-from auth_service.cli import format_env_keys
-from auth_service.cli import main as cli_main
-from auth_service.config import Settings, get_settings
-from auth_service.exceptions import (
+from src.cli import format_env_keys
+from src.cli import main as cli_main
+from src.config import Settings, get_settings
+from src.exceptions import (
     AuthServiceError,
     InactiveUserError,
     InsufficientPermissionsError,
@@ -19,8 +19,8 @@ from auth_service.exceptions import (
     UserNotFoundError,
     WeakPasswordError,
 )
-from auth_service.schemas import UserLoginRequest, UserRegisterRequest
-from auth_service.security.keys import generate_rsa_keypair
+from src.schemas import UserLoginRequest, UserRegisterRequest
+from src.security.keys import generate_rsa_keypair
 
 
 def test_settings_defaults_and_cache() -> None:

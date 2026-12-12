@@ -5,8 +5,8 @@ from uuid import uuid4
 
 import pytest
 
-from auth_service.exceptions import UserAlreadyExistsError
-from auth_service.repositories import (
+from src.exceptions import UserAlreadyExistsError
+from src.repositories import (
     InMemoryTokenRevocationStore,
     InMemoryUserRepository,
     UserRecord,

@@ -4,11 +4,11 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
 
-from auth_service import __version__
-from auth_service.config import Settings
-from auth_service.dependencies import get_app_settings, get_key_material
-from auth_service.schemas import HealthResponse
-from auth_service.security.keys import KeyMaterial, build_jwks
+from src import __version__
+from src.config import Settings
+from src.dependencies import get_app_settings, get_key_material
+from src.schemas import HealthResponse
+from src.security.keys import KeyMaterial, build_jwks
 
 router = APIRouter(tags=["infrastructure"])
 

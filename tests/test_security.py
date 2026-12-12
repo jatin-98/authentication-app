@@ -6,10 +6,10 @@ import jwt
 import pytest
 from pydantic import SecretStr
 
-from auth_service.config import JwtAlgorithm, Settings
-from auth_service.exceptions import InvalidTokenError, TokenExpiredError, WeakPasswordError
-from auth_service.security.jwt import JWTManager
-from auth_service.security.keys import (
+from src.config import JwtAlgorithm, Settings
+from src.exceptions import InvalidTokenError, TokenExpiredError, WeakPasswordError
+from src.security.jwt import JWTManager
+from src.security.keys import (
     _derive_public_pem,
     _public_pem_to_jwk,
     build_jwks,
@@ -18,7 +18,7 @@ from auth_service.security.keys import (
     generate_rsa_keypair,
     load_key_material,
 )
-from auth_service.security.passwords import PasswordManager, validate_password_strength
+from src.security.passwords import PasswordManager, validate_password_strength
 
 
 def test_validate_password_strength() -> None:
