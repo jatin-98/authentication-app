@@ -219,3 +219,6 @@ async def test_auth_service_introspect_and_edge_cases(
     )
     with pytest.raises(InvalidTokenError, match="family_id"):
         await service_with_mock.refresh_tokens("dummy")
+
+    await service_with_mock.logout(refresh_token="dummy")
+    assert await auth_service._revocations.is_jti_revoked("jti-x") is True
