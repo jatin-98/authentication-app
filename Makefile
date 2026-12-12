@@ -1,4 +1,4 @@
-.PHONY: help sync run dev test test-cov lint lint-fix format format-check typecheck check generate-keys docker-build docker-up docker-down docker-logs clean
+.PHONY: help sync run dev test test-cov quality check generate-keys docker-build docker-up docker-down docker-logs clean
 
 UV := uv
 APP_MODULE := src.main:app
@@ -22,22 +22,10 @@ test: ## Run pytest suite
 test-cov: ## Run pytest suite with branch coverage report
 	$(UV) run pytest --cov=src --cov-report=term-missing
 
-lint: ## Run Ruff linter
-	$(UV) run ruff check src tests
+quality: ## Run lint, format check, and typechecking (use FIX=1 to auto-fix)
+	@./scripts/quality.sh $(if $(FIX),--fix,)
 
-lint-fix: ## Run Ruff linter with auto-fixes
-	$(UV) run ruff check --fix src tests
-
-format: ## Format code with Black
-	$(UV) run black src tests
-
-format-check: ## Check formatting with Black
-	$(UV) run black --check src tests
-
-typecheck: ## Run strict mypy typechecking
-	$(UV) run mypy src tests
-
-check: lint format-check typecheck test-cov ## Run all quality gates (lint, format, typecheck, tests)
+check: quality test-cov ## Run quality checks and test suite with coverage
 
 generate-keys: ## Generate RS256 keypair formatted for .env
 	$(UV) run python -m src.cli --algorithm RS256

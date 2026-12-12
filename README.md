@@ -303,12 +303,8 @@ Available `Makefile` targets:
 | `make run` | Start Uvicorn without reload |
 | `make test` | Run Pytest test suite |
 | `make test-cov` | Run Pytest with branch coverage report (`fail_under = 95`) |
-| `make lint` | Run Ruff linter (`ruff check src tests`) |
-| `make lint-fix` | Run Ruff with auto-fixes |
-| `make format` | Format `src` and `tests` with Black |
-| `make format-check` | Verify Black formatting without modifying files |
-| `make typecheck` | Run strict Mypy + `pydantic.mypy` (`mypy src tests`) |
-| `make check` | Run `lint`, `format-check`, `typecheck`, and `test-cov` |
+| `make quality` | Run Ruff, Black check, and Mypy via [scripts/quality.sh](scripts/quality.sh) (`FIX=1` to auto-fix) |
+| `make check` | Run `quality` and `test-cov` |
 | `make generate-keys` | Generate an `RS256` keypair formatted for `.env` |
 | `make clean` | Remove `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.coverage`, and `__pycache__` |
 
@@ -337,6 +333,8 @@ src/
 └── services/
     └── auth_service.py # Core authentication & token rotation logic
 tests/                      # Unit & integration tests for every module
+scripts/
+└── quality.sh              # Unified lint, format, and typecheck runner
 Dockerfile                  # Multi-stage non-root container image
 docker-compose.yml          # Hardened Docker Compose service definition
 Makefile                    # Dev, QA, keygen, and Docker commands

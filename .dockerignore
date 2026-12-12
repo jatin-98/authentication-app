@@ -16,3 +16,4 @@ tests/
 *.key
 .DS_Store
 Makefile
+scripts/
